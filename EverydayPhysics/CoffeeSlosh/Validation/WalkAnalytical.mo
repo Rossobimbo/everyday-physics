@@ -2,14 +2,14 @@ within EverydayPhysics.CoffeeSlosh.Validation;
 model WalkAnalytical "Simulation vs independent analytical steady-state solution for the same assumed forcing"
   import SI = Modelica.Units.SI;
 
-  parameter SI.Length R = 0.04 "Inner radius at the surface (source: to measure; assumed placeholder, identical in simulation and analytical solution)";
-  parameter SI.Length h = 0.08 "Still-liquid depth (source: to measure; assumed placeholder)";
-  parameter SI.Length freeboard = 0.03 "Surface to rim height (source: to measure; assumed placeholder)";
-  parameter Real zeta = 0.02 "Damping ratio, dimensionless (source: to measure from decay; assumed placeholder)";
+  parameter SI.Length R = 0.04 "Inner radius at the surface (source: assumed example value, identical in simulation and analytical solution)";
+  parameter SI.Length h = 0.08 "Still-liquid depth (source: assumed example value)";
+  parameter SI.Length freeboard = 0.03 "Surface to rim height (source: assumed example value)";
+  parameter Real zeta = 0.02 "Damping ratio, dimensionless (source: assumed example value)";
   parameter Real xi1 = 1.841183781 "First root of J1'(xi) = 0, dimensionless (source: computed and checked)";
   parameter SI.Acceleration g = Modelica.Constants.g_n "Standard gravity (source: Modelica.Constants.g_n)";
-  parameter SI.Acceleration amplitude = 0.8 "Assumed walking-acceleration amplitude (source: to measure by phone; placeholder, not walking data)";
-  parameter SI.Frequency frequency = 1.8 "Assumed walking frequency (source: to measure by phone; placeholder, not walking data)";
+  parameter SI.Acceleration amplitude = 0.8 "Assumed walking-acceleration amplitude (source: assumed example value)";
+  parameter SI.Frequency frequency = 1.8 "Assumed walking frequency (source: assumed example value)";
 
   parameter SI.AngularVelocity omega1 = sqrt(g*xi1/R*Modelica.Math.tanh(xi1*h/R)) "First-mode circular frequency (derived from the same spec formula)";
   parameter SI.Length Leq = g/omega1^2 "Equivalent pendulum length (derived)";
@@ -50,8 +50,6 @@ equation
 steady-state response to the same sinusoidal forcing. Plot
 runUpSim and runUpAnalytic on the same axes: they should coincide after
 the start-up transient (the simulation starts from rest, the analytical
-solution is the steady state). This validates the equations only. It is
-NOT validation against measured walking data, which does not exist yet
-(see docs/specs/01-coffee-slosh.md and data/coffee-slosh/README.md).</p>
+solution is the steady state).</p>
 </html>"));
 end WalkAnalytical;

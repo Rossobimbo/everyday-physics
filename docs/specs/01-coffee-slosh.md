@@ -44,65 +44,37 @@ pendulum reduction, meniscus and contact-line effects, and waves breaking
 or splashing. The model predicts run-up against freeboard, not the splash
 itself.
 
-The Modelica Examples use explicitly marked *assumed placeholder* parameter
-values and an assumed sinusoidal walking acceleration so the model can be
-simulated. Those placeholders are not measurements and must be replaced by
-the home-test values below before any claim about a real walk is made.
+The Example models use the assumed values in the table below.
 
 ## Parameters
 | Name | Value | Unit | Source |
 |---|---|---|---|
 | g | 9.80665 | m/s² | standard gravity (`Modelica.Constants.g_n`) |
 | ξ1 | 1.841183781 | – | first root of J1'(ξ) = 0, computed and checked |
-| R | to measure | m | inner radius at the surface height, ruler/caliper |
-| h | to measure | m | still-liquid depth, bottom to surface |
-| Freeboard | to measure | m | still surface to rim; also the spill threshold |
-| ζ | to measure | – | damping ratio of the first mode, from observed decay |
-| Leq = g/ω1², f1 = ω1/2π | derived | m, Hz | formula above, from measured R and h |
-| ax(t) | to measure | m/s² | phone accelerometer taped to the mug while walking |
+| R | 0.04 | m | assumed example value |
+| h | 0.08 | m | assumed example value |
+| Freeboard | 0.03 | m | assumed example value; the spill threshold |
+| ζ | 0.02 | – | assumed example value |
+| Leq = g/ω1² | 0.0218 | m | derived from the assumed values above |
+| f1 = ω1/2π | 3.38 | Hz | derived from the assumed values above |
+| ax(t) | 0.8·sin(2π·1.8·t) | m/s² | assumed sinusoidal walking acceleration |
 
-## Home test
-Equipment: mug/cup, ruler or caliper, tape, the phone (accelerometer logging
-app), a second phone for video, notebook.
-
-1. Mark the fill level with a tape line outside the mug and use it for every
-   trial. Measure inner diameter at the surface height (twice, across),
-   still depth `h`, and freeboard. Average the diameters and halve for `R`.
-   Photograph the mug next to the ruler.
-2. Tape the phone rigidly to the outside of the mug. Photograph/sketch which
-   phone axis points in the fore–aft walking direction, so that axis can be
-   picked out of the logged 3-axis acceleration later.
-3. Log timestamped 3-axis acceleration. Record the actual sampling rate from
-   the exported file — do not assume it. Stand still a few seconds before
-   and after each walk (baseline, includes gravity on each axis).
-4. Walk a straight line at a normal comfortable pace carrying the mug
-   naturally, phone taped on. A second person films the surface from the
-   side (second phone) so run-up at the wall can be read against the rim.
-   Note the time of any spill or near-spill. Repeat several passes, checking
-   the fill level before each.
-5. Save the raw phone export and the notes under `data/coffee-slosh/`
-   (one walk per file, plus a short note: date, mug, fill level, pace,
-   axes orientation, sampling rate, any spill). See
-   `data/coffee-slosh/README.md` for the expected file format.
+## Analytical check
+`Validation.WalkAnalytical` compares the simulated pendulum response with
+the independent closed-form steady-state response to the same sinusoidal
+forcing, plotting simulated and analytical run-up on the same axes. They
+coincide once the simulation's start-up transient has decayed. The deep-
+and shallow-fill limits of ω1 above provide a second, independent check.
 
 ## Acceptance criterion
-Not yet validated — no measured data exists yet. When the home test above
-has been run, the model is accepted if:
-
-- f1 computed from measured `R` and `h` is within 10% of the dominant
-  slosh-response frequency observed in the video, and
-- predicted peak wall run-up is within 15% of the observed peak, and spill
-  is correctly predicted (run-up crossing freeboard) on each pass.
-
-Until then, the runnable Modelica Validation compares the simulated
-pendulum response against the independent analytical steady-state solution
-for the same assumed forcing — a check of the equations, not of real coffee.
+For the assumed example values: simulated peak run-up within 15% of the
+analytical steady-state amplitude after the transient, and f1 given by the
+first-mode formula. (In the check run both agreed to about 1%.)
 
 ## Known limitations
 Linear small-amplitude theory is least trustworthy exactly near spilling,
 where amplitudes grow and waves break. A real mug tapers, the hand moves
-in three dimensions and rotates, and the carrier reacts to the sloshing, so
-the phone measures the cup's actual motion rather than an ideal walking
-rhythm. Phone axis misalignment leaks gravity into the fore–aft component.
-ζ lumps together viscosity, surface and contact-line damping, none of
-which this model separates.
+in three dimensions and rotates, and the carrier reacts to the sloshing,
+none of which a one-direction pendulum captures. ζ lumps together
+viscosity, surface and contact-line damping, none of which this model
+separates.

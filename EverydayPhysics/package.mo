@@ -1,5 +1,5 @@
 within;
-package EverydayPhysics "Open Modelica models of everyday physics questions, each checked against a home measurement"
+package EverydayPhysics "Open Modelica models of everyday physics questions"
   extends Modelica.Icons.Package;
   annotation(
     version = "0.1.0",

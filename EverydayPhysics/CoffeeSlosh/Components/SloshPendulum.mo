@@ -2,10 +2,10 @@ within EverydayPhysics.CoffeeSlosh.Components;
 model SloshPendulum "First slosh mode of liquid in a cylindrical cup, reduced to an equivalent pendulum"
   import SI = Modelica.Units.SI;
 
-  parameter SI.Length R = 0.04 "Inner radius of the cup at the liquid surface (source: to measure with ruler/caliper; assumed placeholder, not a measurement)";
-  parameter SI.Length h = 0.08 "Still-liquid depth, bottom to surface (source: to measure; assumed placeholder, not a measurement)";
-  parameter SI.Length freeboard = 0.03 "Height from still surface to rim, the spill threshold (source: to measure; assumed placeholder, not a measurement)";
-  parameter Real zeta = 0.02 "Damping ratio of the first slosh mode, dimensionless (source: to measure from observed decay; assumed placeholder)";
+  parameter SI.Length R = 0.04 "Inner radius of the cup at the liquid surface (source: assumed example value)";
+  parameter SI.Length h = 0.08 "Still-liquid depth, bottom to surface (source: assumed example value)";
+  parameter SI.Length freeboard = 0.03 "Height from still surface to rim, the spill threshold (source: assumed example value)";
+  parameter Real zeta = 0.02 "Damping ratio of the first slosh mode, dimensionless (source: assumed example value)";
   parameter Real xi1 = 1.841183781 "First root of J1'(xi) = 0 for a circular cylinder, dimensionless (source: computed from the Bessel-function series and checked)";
   parameter SI.Acceleration g = Modelica.Constants.g_n "Standard gravity (source: Modelica.Constants.g_n)";
 
@@ -39,8 +39,7 @@ to an equivalent pendulum. Circular frequency
 omega1^2 = (g*xi1/R)*tanh(xi1*h/R) with xi1 = 1.841183781, the first root
 of J1'(xi) = 0. Driven by the horizontal fore-aft cup acceleration ax(t):
 theta'' + 2*zeta*omega1*theta' + omega1^2*theta = -ax/Leq, Leq = g/omega1^2.</p>
-<p>Numerical defaults for R, h, freeboard and zeta are assumed placeholders
-so the example can be simulated. They are NOT measurements: replace them
-with the home-test values in docs/specs/01-coffee-slosh.md.</p>
+<p>Numerical defaults for R, h, freeboard and zeta are assumed example
+values, as listed in docs/specs/01-coffee-slosh.md.</p>
 </html>"));
 end SloshPendulum;

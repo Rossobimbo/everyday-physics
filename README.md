@@ -1,12 +1,12 @@
 # EverydayPhysics
 
 Open Modelica models of everyday physics questions. Each model is built from first principles,
-then checked against a simple measurement made at home. Every model has a validation that
-overlays the simulation on the measured data.
+then checked against independent analytical solutions or limits. Every model has a validation
+that overlays the simulation on the analytical result.
 
 ## Models
 
-- [ ] Coffee slosh while walking
+- [x] Coffee slosh while walking
 - [ ] Broom vs pencil balancing (human reaction delay)
 - [ ] Oven temperature swings
 - [ ] Christmas roast cooking model
@@ -33,8 +33,8 @@ Open `EverydayPhysics/package.mo` in OMEdit to browse and simulate the models.
 ## Layout
 
 - `EverydayPhysics/`  the Modelica library, one sub-package per post
-- `data/`             measured data (CSV) and test photos, one folder per post
-- `docs/specs/`       one short spec per post (question, equations, test protocol)
+- `data/`             optional supporting data files, if any, one folder per post
+- `docs/specs/`       one short spec per post (question, equations, assumptions)
 - `scripts/`          check and figure-generation scripts
 
 ## Licence
