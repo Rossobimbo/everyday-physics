@@ -13,11 +13,11 @@ Equations, assumptions, and what is deliberately left out.
 | Name | Value | Unit | Source |
 |---|---|---|---|
 
-## Home test
-Equipment, step-by-step protocol, what is logged and how often.
+## Analytical check
+Independent analytical solution or limit to compare against, plotted on the same axes.
 
 ## Acceptance criterion
-How close must the simulation be to the measurement (e.g. peak within 15%)?
+How close must the simulation be to the analytical solution or limit (e.g. peak within 15%)?
 
 ## Known limitations
 The honest caveat that goes at the end of the post.
