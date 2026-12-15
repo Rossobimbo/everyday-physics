@@ -1,0 +1,6 @@
+// Loads the library and checks every model listed below.
+// Add one checkModel line per model as the project grows, e.g.
+//   checkModel(EverydayPhysics.CoffeeSlosh.Examples.Walk);
+loadModel(Modelica, {"4.0.0"});
+loadFile("EverydayPhysics/package.mo");
+getErrorString();

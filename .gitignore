@@ -1,0 +1,11 @@
+build/
+*.mat
+*_res.csv
+*_init.xml
+*_info.json
+*.log
+*.o
+__pycache__/
+.venv/
+.env
+.DS_Store
