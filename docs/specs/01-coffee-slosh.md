@@ -45,6 +45,10 @@ or splashing. The model predicts run-up against freeboard, not the splash
 itself.
 
 The Example models use the assumed values in the table below.
+`Examples.WalkChocolate` is identical except ζ = 0.3 (instead of 0.02):
+a viscous fluid is represented only through that larger lumped damping,
+as an illustrative assumed value — no viscosity correlation is assumed,
+and density does not enter ω1.
 
 ## Parameters
 | Name | Value | Unit | Source |
