@@ -1,6 +1,16 @@
 // Loads the library and checks every model listed below.
-// Add one checkModel line per model as the project grows, e.g.
-//   checkModel(EverydayPhysics.CoffeeSlosh.Examples.Walk);
+// Note: only the top-level package.mo and the model files are loaded
+// explicitly. Loading a sub-package's package.mo by path makes omc treat
+// its parent folder as a library root and reject it; the fully-qualified
+// within clauses in the model files create the sub-package scopes.
 loadModel(Modelica, {"4.0.0"});
 loadFile("EverydayPhysics/package.mo");
+loadFile("EverydayPhysics/CoffeeSlosh/Components/SloshPendulum.mo");
+loadFile("EverydayPhysics/CoffeeSlosh/Components/WalkForcing.mo");
+loadFile("EverydayPhysics/CoffeeSlosh/Examples/Walk.mo");
+loadFile("EverydayPhysics/CoffeeSlosh/Validation/WalkAnalytical.mo");
+checkModel(EverydayPhysics.CoffeeSlosh.Components.SloshPendulum);
+checkModel(EverydayPhysics.CoffeeSlosh.Components.WalkForcing);
+checkModel(EverydayPhysics.CoffeeSlosh.Examples.Walk);
+checkModel(EverydayPhysics.CoffeeSlosh.Validation.WalkAnalytical);
 getErrorString();
