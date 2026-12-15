@@ -17,5 +17,7 @@ jobs:
           echo "deb [arch=amd64 signed-by=/usr/share/keyrings/openmodelica-keyring.gpg] https://build.openmodelica.org/apt $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/openmodelica.list
           sudo apt-get update
           sudo apt-get install -y omc
+      - name: Install Modelica Standard Library
+        run: omc scripts/install_msl.mos
       - name: Check models
         run: make check

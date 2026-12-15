@@ -1,0 +1,5 @@
+// Installs the Modelica Standard Library requested by check_all.mos.
+// Needed on fresh machines (e.g. GitHub Actions runners) where only the
+// omc compiler is installed, not the library.
+installPackage(Modelica, "4.0.0", exactMatch=false);
+getErrorString();
